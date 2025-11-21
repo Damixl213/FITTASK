@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Streak Celebration! 🔥</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b3d 50%, #1a1a2e 100%);
+            font-family: 'Arial Black', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Container */
+        .celebration-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Muscle Man Figure (CSS Shapes) */
+        .muscle-man {
+            position: relative;
+            z-index: 10;
+            animation: zoomIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), pulse 2s ease-in-out 0.5s infinite;
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Head */
+        .head {
+            width: 80px;
+            height: 90px;
+            background: #ffcc99;
+            border-radius: 40px 40px 35px 35px;
+            position: relative;
+            margin: 0 auto 10px;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2);
+        }
+
+        .face {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .eyes {
+            display: flex;
+            gap: 20px;
+        }
+
+        .eye {
+            width: 12px;
+            height: 18px;
+            background: #000;
+            border-radius: 50%;
+            animation: blink 3s infinite;
+        }
+
+        @keyframes blink {
+            0%, 48%, 52%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); }
+        }
+
+        .smile {
+            width: 30px;
+            height: 15px;
+            border: 3px solid #000;
+            border-top: none;
+            border-radius: 0 0 30px 30px;
+            margin-top: 5px;
+            margin-left: 8px;
+        }
+
+        /* Torso */
+        .torso {
+            width: 120px;
+            height: 100px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .abs {
+            position: absolute;
+            width: 80%;
+            height: 70%;
+            top: 15%;
+            left: 10%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .ab {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Arms */
+        .arms {
+            position: absolute;
+            top: 10px;
+            width: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .arm {
+            width: 40px;
+            height: 80px;
+            background: #ffcc99;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .arm-left {
+            transform: rotate(-45deg);
+            animation: flexLeft 1.5s ease-in-out infinite;
+        }
+
+        .arm-right {
+            transform: rotate(45deg);
+            animation: flexRight 1.5s ease-in-out infinite;
+        }
+
+        @keyframes flexLeft {
+            0%, 100% { transform: rotate(-45deg); }
+            50% { transform: rotate(-60deg) scale(1.1); }
+        }
+
+        @keyframes flexRight {
+            0%, 100% { transform: rotate(45deg); }
+            50% { transform: rotate(60deg) scale(1.1); }
+        }
+
+        .bicep {
+            position: absolute;
+            width: 45px;
+            height: 35px;
+            background: #ffb380;
+            border-radius: 50%;
+            top: 20px;
+            left: -2px;
+            box-shadow: inset -3px -3px 10px rgba(0,0,0,0.3);
+            animation: bulge 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bulge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .fist {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ffcc99;
+            border-radius: 50% 50% 40% 40%;
+            bottom: -15px;
+            left: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Legs */
+        .legs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .leg {
+            width: 35px;
+            height: 70px;
+            background: #667eea;
+            border-radius: 10px 10px 15px 15px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Fire Streak Effect */
+        .fire-streak {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            animation: ignite 0.7s ease-out;
+        }
+
+        @keyframes ignite {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* Flame Layers */
+        .flame {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: flicker 0.3s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) translateY(0); opacity: 0.9; }
+            100% { transform: scale(1.05) translateY(-5px); opacity: 1; }
+        }
+
+        /* Curved streak path */
+        .flame-1 {
+            width: 200px;
+            height: 300px;
+            background: radial-gradient(ellipse, #FFC800 0%, #FF6B00 50%, #FF0033 100%);
+            top: 50%;
+            left: -100px;
+            animation: flicker 0.3s ease-in-out infinite alternate, swirl1 3s ease-in-out infinite;
+        }
+
+        @keyframes swirl1 {
+            0%, 100% { transform: rotate(-20deg) scale(1); }
+            50% { transform: rotate(-25deg) scale(1.1); }
+        }
+
+        .flame-2 {
+            width: 180px;
+            height: 280px;
+            background: radial-gradient(ellipse, #FFEB3B 0%, #FF9800 50%, #FF5722 100%);
+            top: 40%;
+            right: -80px;
+            animation: flicker 0.4s ease-in-out infinite alternate, swirl2 3.5s ease-in-out infinite;
+        }
+
+        @keyframes swirl2 {
+            0%, 100% { transform: rotate(20deg) scale(1); }
+            50% { transform: rotate(25deg) scale(1.15); }
+        }
+
+        .flame-3 {
+            width: 220px;
+            height: 320px;
+            background: radial-gradient(ellipse, #FFF176 0%, #FFB300 40%, #E65100 100%);
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.35s ease-in-out infinite alternate, swirl3 2.8s ease-in-out infinite;
+        }
+
+        @keyframes swirl3 {
+            0%, 100% { transform: translateX(-50%) rotate(0deg) scale(1); }
+            50% { transform: translateX(-50%) rotate(5deg) scale(1.12); }
+        }
+
+        /* Inner core flames */
+        .flame-core {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #FFFFFF 0%, #FFEB3B 30%, #FF9800 70%, transparent 100%);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(10px);
+            animation: coreFlicker 0.2s ease-in-out infinite;
+        }
+
+        @keyframes coreFlicker {
+            0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Spark Particles */
+        .spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #FFC800;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #FFC800, 0 0 20px #FF6B00;
+            pointer-events: none;
+        }
+
+        /* Text Effect */
+        .fire-text {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            font-weight: 900;
+            color: #FFC800;
+            text-shadow: 
+                0 0 20px #FF6B00,
+                0 0 40px #FF0033,
+                0 0 60px #FF6B00,
+                3px 3px 0 #FF0033;
+            letter-spacing: 5px;
+            z-index: 15;
+            animation: textAppear 1s ease-out, textGlow 2s ease-in-out 1s infinite;
+        }
+
+        @keyframes textAppear {
+            0% { opacity: 0; transform: translateX(-50%) translateY(-50px); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 20px #FF6B00,
+                    0 0 40px #FF0033,
+                    0 0 60px #FF6B00,
+                    3px 3px 0 #FF0033;
+            }
+            50% {
+                text-shadow: 
+                    0 0 30px #FFC800,
+                    0 0 60px #FF6B00,
+                    0 0 90px #FF0033,
+                    4px 4px 0 #FF6B00;
+            }
+        }
+
+        .streak-count {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #FFF;
+            text-shadow: 0 0 20px #FF6B00;
+            z-index: 15;
+            animation: countUp 0.8s ease-out 0.5s backwards;
+        }
+
+        @keyframes countUp {
+            0% { opacity: 0; transform: translateX(-50%) scale(0); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFC800;
+            pointer-events: none;
+        }
+
+        /* Close Button */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 0.5s ease 1.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .fire-text { font-size: 2.5rem; }
+            .streak-count { font-size: 1.5rem; }
+            .fire-streak { width: 400px; height: 400px; }
+            .close-btn { top: 10px; right: 10px; width: 35px; height: 35px; font-size: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .fire-text { font-size: 1.8rem; letter-spacing: 2px; }
+            .streak-count { font-size: 1.2rem; }
+            .fire-streak { width: 300px; height: 300px; }
+            .muscle-man { transform: scale(0.8); }
+        }
+    </style>
+</head>
+<body>
+    <div class="celebration-container" id="container">
+        <!-- Close button -->
+        <button class="close-btn" onclick="closeFromInside()" title="Close (ESC)">✕</button>
+
+        <!-- Fire Streak Background -->
+        <div class="fire-streak">
+            <div class="flame flame-1"></div>
+            <div class="flame flame-2"></div>
+            <div class="flame flame-3"></div>
+            <div class="flame-core"></div>
+        </div>
+
+        <!-- Muscle Man -->
+        <div class="muscle-man" id="muscleMan">
+            <div class="head">
+                <div class="face">
+                    <div class="eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="smile"></div>
+                </div>
+            </div>
+            
+            <div class="arms">
+                <div class="arm arm-left">
+                    <div class="bicep"></div>
+                    <div class="fist"></div>
+                </div>
+                <div class="arm arm-right">
+                    <div class="bicep"></div>
+                    <div class="fist"></div>
+                </div>
+            </div>
+
+            <div class="torso">
+                <div class="abs">
+                    <div class="ab"></div>
+                    <div class="ab"></div>
+                    <div class="ab"></div>
+                    <div class="ab"></div>
+                    <div class="ab"></div>
+                    <div class="ab"></div>
+                </div>
+            </div>
+
+            <div class="legs">
+                <div class="leg"></div>
+                <div class="leg"></div>
+            </div>
+        </div>
+
+        <!-- Text -->
+        <div class="fire-text">FIRE STREAK!</div>
+        <div class="streak-count">🔥 <span id="dayCount">30</span> DAY STREAK! 🔥</div>
+    </div>
+
+    <script>
+        // Get streak value from URL parameter or localStorage
+        const urlParams = new URLSearchParams(window.location.search);
+        const streakDays = urlParams.get('days') || localStorage.getItem('streak') || 30;
+        document.getElementById('dayCount').textContent = streakDays;
+
+        // Function to close from inside iframe
+        function closeFromInside() {
+            // Try to communicate with parent
+            if (window.parent !== window) {
+                window.parent.postMessage('closeCelebration', '*');
+            }
+        }
+
+        // Listen for ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeFromInside();
+            }
+        });
+
+        // Dynamic Spark Generation
+        function createSpark() {
+            const container = document.getElementById('container');
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            
+            // Random position around fire streak
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 200 + Math.random() * 100;
+            const startX = window.innerWidth / 2 + Math.cos(angle) * radius;
+            const startY = window.innerHeight / 2 + Math.sin(angle) * radius;
+            
+            spark.style.left = startX + 'px';
+            spark.style.top = startY + 'px';
+            
+            // Random animation duration
+            const duration = 1 + Math.random() * 2;
+            spark.style.animation = `sparkFly ${duration}s ease-out forwards`;
+            
+            container.appendChild(spark);
+            
+            // Remove after animation
+            setTimeout(() => spark.remove(), duration * 1000);
+        }
+
+        // Add spark animation dynamically
+        const sparkKeyframes = `
+            @keyframes sparkFly {
+                0% { 
+                    transform: translateY(0) scale(1); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: translateY(-${100 + Math.random() * 200}px) translateX(${-50 + Math.random() * 100}px) scale(0); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        const style = document.createElement('style');
+        style.textContent = sparkKeyframes;
+        document.head.appendChild(style);
+
+        // Generate sparks continuously
+        setInterval(createSpark, 100);
+
+        // Mouse Parallax Effect
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - window.innerWidth / 2) / 50;
+            mouseY = (e.clientY - window.innerHeight / 2) / 50;
+            
+            const muscleMan = document.getElementById('muscleMan');
+            if (muscleMan) {
+                muscleMan.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+            }
+        });
+
+        // Confetti Burst on Click
+        document.addEventListener('click', (e) => {
+            // Don't trigger confetti on close button
+            if (e.target.classList.contains('close-btn')) return;
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = e.clientX + 'px';
+                confetti.style.top = e.clientY + 'px';
+                confetti.style.background = ['#FFC800', '#FF6B00', '#FF0033', '#667eea', '#764ba2'][Math.floor(Math.random() * 5)];
+                confetti.style.animation = `confettiFall ${1 + Math.random()}s ease-out forwards`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.getElementById('container').appendChild(confetti);
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        });
+
+        // Confetti animation
+        const confettiKeyframes = `
+            @keyframes confettiFall {
+                0% { 
+                    transform: translateY(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: translateY(${300 + Math.random() * 200}px) translateX(${-100 + Math.random() * 200}px) rotate(${Math.random() * 720}deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        style.textContent += confettiKeyframes;
+
+        // Optional: Sound Effect (Web Audio API)
+        /*
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        function playFireSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 200;
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+        // Uncomment to play on load: playFireSound();
+        */
+
+        // Celebration intensity based on milestone
+        const milestones = [7, 30, 50, 100, 365];
+        const currentStreak = parseInt(streakDays);
+        
+        if (milestones.includes(currentStreak)) {
+            // Increase particle generation for milestones
+            setInterval(createSpark, 50); // Double the sparks
+            document.body.style.animation = 'backgroundPulse 2s ease-in-out infinite';
+        }
+
+        const bgPulse = `
+            @keyframes backgroundPulse {
+                0%, 100% { background: linear-gradient(135deg, #1a0033 0%, #2d1b3d 50%, #1a1a2e 100%); }
+                50% { background: linear-gradient(135deg, #2d0044 0%, #4a2859 50%, #2a2a3e 100%); }
+            }
+        `;
+        style.textContent += bgPulse;
+
+        console.log('🔥 Fire Streak Celebration Loaded!');
+        console.log(`Current Streak: ${currentStreak} days`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Your Exercise App</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <header class="snackbar" id="snackbar">
+        <div class="snackbar-inner">
+            <div class="logo">FitTrack</div>
+            <ul class="snackbar-nav" id="snackbar-nav">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#streak" onclick="showSection('streak')">Streak</a></li>
+                <li><a href="#about" onclick="showSection('about')">About</a></li>
+                <li><a href="#blog" onclick="showSection('blog')">Blog</a></li>
+                <li id="auth-link"><button onclick="openLoginModal()">Login</button></li>
+            </ul>
+            <button class="snackbar-toggle" id="snackbar-toggle" onclick="toggleSnackbar()">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Track Your Fitness Journey</h1>
+                <p>Log workouts, monitor progress, and achieve your goals with FitTrack.</p>
+                <button class="cta-btn" onclick="showSection('streak')">Get Started</button>
+            </div>
+
+            <div class="streak-card" id="streak-card">
+                <div class="streak-info">
+                    <h3>Current Streak</h3>
+                    <div class="streak-value" id="streak-value">0</div>
+                    <div class="streak-last" id="streak-last">Not logged yet</div>
+                </div>
+                <div class="streak-actions">
+                    <button id="log-workout-btn" class="cta-btn">Log Workout</button>
+                    <button onclick="showSection('streak')" class="secondary-btn">View Details</button>
+                </div>
+                <p id="streak-message" class="streak-message"></p>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Workout Logs</h3>
+                    <p>Record exercises, sets, and reps effortlessly.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Progress Tracking</h3>
+                    <p>Visualize your gains with charts and stats.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Community</h3>
+                    <p>Share tips and motivate others.</p>
+                </div>
+            </div>
+            <div class="testimonials">
+                <h2>What Users Say</h2>
+                <div class="testimonial">"FitTrack changed my routine!" - Alex</div>
+                <div class="testimonial">"Easy and motivating." - Jordan</div>
+            </div>
+        </section>
+
+        <section id="streak" class="section">
+            <div class="streak-page">
+                <div class="streak-header">
+                    <h1>Your Workout Streak</h1>
+                    <div class="streak-fire-container">
+                        <div class="fire-emoji" id="fire-emoji">🔥</div>
+                        <div class="streak-main-value" id="streak-main-value">0</div>
+                    </div>
+                    <p class="streak-subtitle">Days in a row</p>
+                </div>
+
+                <div class="streak-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon fire-animated">🔥</div>
+                        <div class="stat-label">Current Streak</div>
+                        <div class="stat-value" id="stat-current">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-label">Best Streak</div>
+                        <div class="stat-value" id="stat-best">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💪</div>
+                        <div class="stat-label">Total Workouts</div>
+                        <div class="stat-value" id="stat-total">0</div>
+                    </div>
+                </div>
+
+                <div class="streak-calendar" id="streak-calendar">
+                    <h3>📅 Your Workout Calendar</h3>
+                    <div class="calendar-container">
+                        <div class="calendar-header" id="calendar-header"></div>
+                        <div class="calendar-grid" id="calendar-grid"></div>
+                        <div class="calendar-legend">
+                            <div class="legend-item">
+                                <div class="legend-box completed"></div>
+                                <span>Completed</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-box today"></div>
+                                <span>Today</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-box missed"></div>
+                                <span>Missed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="streak-log-section">
+                    <button id="log-workout-page-btn" class="cta-btn large">Log Today's Workout</button>
+                    <button class="secondary-btn" onclick="testAnimation()">🔥 Test Animation</button>
+                    <p id="streak-page-message" class="streak-message"></p>
+                </div>
+
+                <div class="exercises-section">
+                    <h3>🏋️ Suggested Exercises</h3>
+                    <div class="exercise-grid">
+                        <div class="exercise-card" data-exercise="push-ups">
+                            <div class="exercise-icon">💪</div>
+                            <h4>Push-ups</h4>
+                            <p>3 sets of 10-15 reps</p>
+                            <button class="exercise-btn" onclick="selectExercise('push-ups')">Quick Log</button>
+                        </div>
+                        <div class="exercise-card" data-exercise="squats">
+                            <div class="exercise-icon">🦵</div>
+                            <h4>Squats</h4>
+                            <p>3 sets of 15-20 reps</p>
+                            <button class="exercise-btn" onclick="selectExercise('squats')">Quick Log</button>
+                        </div>
+                        <div class="exercise-card" data-exercise="plank">
+                            <div class="exercise-icon">⏱️</div>
+                            <h4>Plank</h4>
+                            <p>3 sets of 30-60 seconds</p>
+                            <button class="exercise-btn" onclick="selectExercise('plank')">Quick Log</button>
+                        </div>
+                        <div class="exercise-card" data-exercise="jumping-jacks">
+                            <div class="exercise-icon">🤸</div>
+                            <h4>Jumping Jacks</h4>
+                            <p>3 sets of 20-30 reps</p>
+                            <button class="exercise-btn" onclick="selectExercise('jumping-jacks')">Quick Log</button>
+                        </div>
+                        <div class="exercise-card" data-exercise="lunges">
+                            <div class="exercise-icon">🚶</div>
+                            <h4>Lunges</h4>
+                            <p>3 sets of 10-12 each leg</p>
+                            <button class="exercise-btn" onclick="selectExercise('lunges')">Quick Log</button>
+                        </div>
+                        <div class="exercise-card" data-exercise="burpees">
+                            <div class="exercise-icon">🏃</div>
+                            <h4>Burpees</h4>
+                            <p>3 sets of 8-12 reps</p>
+                            <button class="exercise-btn" onclick="selectExercise('burpees')">Quick Log</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workout-history">
+                    <h3>Recent Workouts</h3>
+                    <div id="workout-list" class="workout-list"></div>
+                </div>
+
+                <!-- Add Reset Section -->
+                <div class="streak-settings">
+                    <h3>⚙️ Settings</h3>
+                    <button class="reset-btn" onclick="confirmReset()">🔄 Reset All Data</button>
+                    <p class="reset-warning">⚠️ This will delete all your workout history and streak data</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About Us</h2>
+            <p>FitTrack is dedicated to helping you stay fit. Our mission is to make exercise accessible and fun.</p>
+            <div class="team">
+                <div class="member">
+                    <img src="https://via.placeholder.com/100" alt="Team Member">
+                    <h4>Jane Doe</h4>
+                    <p>Founder & Trainer</p>
+                </div>
+                <div class="member">
+                    <img src="https://via.placeholder.com/100" alt="Team Member">
+                    <h4>John Smith</h4>
+                    <p>Developer</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="section">
+            <h2>Blog</h2>
+            <div class="blog-posts">
+                <article class="post">
+                    <h3>Top 5 Exercises for Beginners</h3>
+                    <p>Start your fitness journey with these simple moves...</p>
+                    <a href="#">Read More</a>
+                </article>
+                <article class="post">
+                    <h3>Nutrition Tips for Muscle Gain</h3>
+                    <p>Fuel your body right with these expert tips...</p>
+                    <a href="#">Read More</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Reset Confirmation Modal -->
+    <div id="reset-modal" class="modal">
+        <div class="modal-content reset-modal-content">
+            <h2>⚠️ Confirm Reset</h2>
+            <p>Are you sure you want to reset all your data?</p>
+            <p style="color: #ff5252; margin-top: 1rem;">This will permanently delete:</p>
+            <ul style="text-align: left; margin: 1rem 0; color: #ff5252;">
+                <li>Current streak: <span id="reset-current-streak">0</span> days</li>
+                <li>Best streak: <span id="reset-best-streak">0</span> days</li>
+                <li>Total workouts: <span id="reset-total-workouts">0</span></li>
+                <li>All workout history</li>
+            </ul>
+            <div class="reset-modal-actions">
+                <button class="cancel-btn" onclick="closeResetModal()">Cancel</button>
+                <button class="confirm-reset-btn" onclick="resetAllData()">Yes, Reset Everything</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content" id="login-modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <div class="password-container">
+                    <input type="password" id="password" placeholder="Password" required minlength="6">
+                    <button type="button" id="peek-btn" onclick="togglePeek()">👁️</button>
+                </div>
+                <button type="submit" class="auth-submit-btn">Login</button>
+            </form>
+            <p id="login-message" class="auth-message"></p>
+            <p class="modal-switch">Don't have an account? <button class="link-btn" onclick="switchToSignup()">Sign up</button></p>
+            <p class="modal-switch"><button class="link-btn" onclick="resetPassword()">Forgot Password?</button></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content" id="signup-modal-content">
+            <span class="close" onclick="closeSignupModal()">&times;</span>
+            <h2>Create Account</h2>
+            <form id="signup-form">
+                <input type="text" id="signup-name" placeholder="Full name" required minlength="2">
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <div class="password-container">
+                    <input type="password" id="signup-password" placeholder="Password (min 6 characters)" required minlength="6">
+                    <button type="button" id="signup-peek-btn" onclick="toggleSignupPeek()">👁️</button>
+                </div>
+                <div class="password-container">
+                    <input type="password" id="signup-password-confirm" placeholder="Confirm Password" required minlength="6">
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign Up</button>
+            </form>
+            <p id="signup-message" class="auth-message"></p>
+            <p class="modal-switch">Already have an account? <button class="link-btn" onclick="switchToLogin()">Login</button></p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK - COMMENTED OUT FOR TESTING -->
+    <script type="module">
+        // Temporary: Check localStorage instead of Firebase
+        window.addEventListener('load', () => {
+            const isLoggedIn = localStorage.getItem('loggedIn');
+            if (!isLoggedIn) {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+            } else {
+                // Update auth link with user info
+                const userName = localStorage.getItem('userName') || localStorage.getItem('userEmail');
+                const authLink = document.getElementById('auth-link');
+                if (authLink && userName) {
+                    authLink.innerHTML = `
+                        <span style="margin-right: 1rem; opacity: 0.8; font-size: 0.9rem;">${userName}</span>
+                        <button onclick="handleLogout()">Sign Out</button>
+                    `;
+                }
+            }
+        });
+
+        // Temporary logout function
+        window.handleLogout = function() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            window.location.href = 'login.html';
+        };
+
+        /* Firebase config commented out - add when ready
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+        });
+
+        window.firebaseApp = app;
+        window.firebaseAuth = auth;
+        window.firebaseDB = db;
+        */
+    </script>
+
+    <script src="./code.js" type="module"></script>
+</body>
+</html>
